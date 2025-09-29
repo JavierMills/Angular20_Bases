@@ -1,0 +1,46 @@
+<h1>DrangonBall Page</h1>
+
+<hr>
+
+<section class="row">
+    <div class="col-12 col-sm-6">
+        <h3>Agregar: {{ name() }}</h3>
+        <input type="text" class="form-control" placeholder="Nombre" [value]="name()" 
+       
+        (input)="name.set(txtname.value)"
+        #txtname>
+
+        {{power()}}
+        <input type="number" class="form-control mt-2" placeholder="Poder" [value]="power()"
+      
+        (input)="power.set(+txtpower.value)"
+        #txtpower>
+        <button (click)="addCharacter()" class="mt-2 btn btn-warning" type="submit">Agregar</button>
+    </div>
+
+
+
+    <div class="col-12 col-sm-6">
+
+        <h3>Listado</h3>
+        <ul>
+            @for (character of characters(); track character.id; let i = $index) {
+            @if (character.power > 3000) {
+             <li>
+                <span>{{ i + 1 }} - {{ character.name }}</span>
+                <strong 
+                [class.text-danger]="character.power > 9000"
+                [class.text-info]="character.power < 9000">
+                ({{ character.power }})</strong> 
+                   <!-- [ngClass]="powerClasses()"></> -->
+            </li>
+           } @else {
+            <li>
+              <strong>SIN DATOS</strong>
+            </li>
+           }
+
+            }
+        </ul>
+    </div>
+</section>

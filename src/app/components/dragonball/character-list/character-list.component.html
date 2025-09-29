@@ -1,0 +1,20 @@
+ <h3>{{listado()}}</h3>
+        <ul>
+            @for (character of characters(); track character.id; let i = $index) {
+            @if (character.power > 3000) {
+             <li>
+                <span>{{ i + 1 }} - {{ character.name | titlecase }}</span>
+                <strong 
+                [class.text-danger]="character.power > 9000"
+                [class.text-info]="character.power < 9000">
+                ({{ character.power }})</strong> 
+                   <!-- [ngClass]="powerClasses()"></> -->
+            </li>
+           } @else {
+            <li>
+              <strong>SIN DATOS</strong>
+            </li>
+           }
+
+            }
+        </ul>
